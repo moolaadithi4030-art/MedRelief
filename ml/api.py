@@ -23,6 +23,7 @@ app.add_middleware(
         "http://localhost:5173",
         "https://medrelief-five.vercel.app"
     ],
+    allow_origin_regex=r"https://medrelief-[a-zA-Z0-9-]+\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
