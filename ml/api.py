@@ -2,6 +2,7 @@
 from pathlib import Path
 
 import joblib
+import pandas as pd
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,15 +17,11 @@ app = FastAPI(
 )
 
 
-# 2. Allow React frontend to communicate with API
+# 2. Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "https://medrelief-five.vercel.app"
-    ],
-    allow_origin_regex=r"https://medrelief-[a-zA-Z0-9-]+\.vercel\.app",
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -48,7 +45,7 @@ class PredictionInput(BaseModel):
     urgency: str
 
 
-# 5. Create homepage endpoint
+# 5. Homepage endpoint
 @app.get("/")
 def home():
 
@@ -58,12 +55,9 @@ def home():
     }
 
 
-# 6. Create prediction endpoint
+# 6. Prediction endpoint
 @app.post("/predict")
 def predict(data: PredictionInput):
-
-    # Convert incoming data into DataFrame
-    import pandas as pd
 
     input_data = pd.DataFrame([{
         "available_inventory": data.available_inventory,
