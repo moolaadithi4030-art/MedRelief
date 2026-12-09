@@ -10,6 +10,8 @@ import {
   ImageOff
 } from 'lucide-react'
 
+const ML_API_URL = 'https://medrelief-ml-api.onrender.com'
+
 export default function RequestEquipment() {
   const location = useLocation()
   const navigate = useNavigate()
@@ -72,7 +74,7 @@ export default function RequestEquipment() {
     }
   }
 
-  // Get ML prediction from FastAPI
+  // Get ML prediction from deployed FastAPI backend
   async function predictFulfillment() {
     setPredicting(true)
     setPrediction(null)
@@ -119,7 +121,7 @@ export default function RequestEquipment() {
         : 0.5
 
       const response = await fetch(
-        'http://127.0.0.1:8000/predict',
+        `${ML_API_URL}/predict`,
         {
           method: 'POST',
           headers: {
@@ -138,7 +140,10 @@ export default function RequestEquipment() {
       )
 
       if (!response.ok) {
-        throw new Error('ML prediction service failed.')
+        const errorData = await response.json().catch(() => null)
+        throw new Error(
+          errorData?.detail || 'ML prediction service failed.'
+        )
       }
 
       const result = await response.json()
@@ -146,9 +151,9 @@ export default function RequestEquipment() {
 
     } catch (error) {
       setMessage('Prediction error: ' + error.message)
+    } finally {
+      setPredicting(false)
     }
-
-    setPredicting(false)
   }
 
   // Submit actual equipment request
@@ -208,7 +213,6 @@ export default function RequestEquipment() {
 
       <div className="max-w-2xl mx-auto bg-[#121B2B] border border-[#26364B] rounded-2xl overflow-hidden">
 
-        {/* Equipment image */}
         {imageLoading ? (
           <div className="aspect-[4/3] bg-[#0D1523] flex items-center justify-center">
             <Loader2 size={30} className="animate-spin text-[#16D6C2]" />
@@ -340,7 +344,6 @@ export default function RequestEquipment() {
               />
             </div>
 
-            {/* ML prediction section */}
             <div className="border border-[#26364B] rounded-xl p-5 space-y-4">
 
               <div className="flex items-center gap-3">
