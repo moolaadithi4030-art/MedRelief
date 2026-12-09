@@ -6,7 +6,8 @@ import {
   HeartHandshake,
   Building2,
   UserRound,
-  ArrowRight
+  ArrowRight,
+  ArrowLeft
 } from 'lucide-react'
 
 export default function Auth() {
@@ -101,7 +102,19 @@ export default function Auth() {
   return (
     <div className="min-h-screen bg-[#090D18] text-[#F0F4FA] flex items-center justify-center p-5">
       <div className="w-full max-w-md">
-        <button onClick={() => navigate('/')} className="flex items-center gap-2 mb-8 text-xl font-bold">
+
+        <button
+          onClick={() => navigate('/')}
+          className="flex items-center gap-2 mb-5 text-sm text-slate-400 hover:text-[#16D6C2] transition"
+        >
+          <ArrowLeft size={17} />
+          Back to Home
+        </button>
+
+        <button
+          onClick={() => navigate('/')}
+          className="flex items-center gap-2 mb-8 text-xl font-bold"
+        >
           <HeartHandshake className="text-[#16D6C2]" />
           MedRelief
         </button>
@@ -122,12 +135,18 @@ export default function Auth() {
           </div>
 
           <div className="grid grid-cols-2 bg-[#090D18] rounded-xl p-1 mb-6">
-            <button type="button" onClick={() => setMode('login')}
-              className={`py-2 rounded-lg ${mode === 'login' ? 'bg-[#26364B]' : ''}`}>
+            <button
+              type="button"
+              onClick={() => setMode('login')}
+              className={`py-2 rounded-lg ${mode === 'login' ? 'bg-[#26364B]' : ''}`}
+            >
               Login
             </button>
-            <button type="button" onClick={() => setMode('signup')}
-              className={`py-2 rounded-lg ${mode === 'signup' ? 'bg-[#26364B]' : ''}`}>
+            <button
+              type="button"
+              onClick={() => setMode('signup')}
+              className={`py-2 rounded-lg ${mode === 'signup' ? 'bg-[#26364B]' : ''}`}
+            >
               Sign Up
             </button>
           </div>
@@ -135,41 +154,74 @@ export default function Auth() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'signup' && (
               <>
-                <input required name="name" placeholder="Full name"
-                  value={form.name} onChange={update}
-                  className="w-full rounded-xl bg-[#090D18] border border-[#26364B] p-3 outline-none" />
+                <input
+                  required
+                  name="name"
+                  placeholder="Full name"
+                  value={form.name}
+                  onChange={update}
+                  className="w-full rounded-xl bg-[#090D18] border border-[#26364B] p-3 outline-none"
+                />
 
                 {isNgo && <>
-                  <input required name="organization" placeholder="Organization name"
-                    value={form.organization} onChange={update}
-                    className="w-full rounded-xl bg-[#090D18] border border-[#26364B] p-3 outline-none" />
-                  <input required name="registration" placeholder="NGO registration number"
-                    value={form.registration} onChange={update}
-                    className="w-full rounded-xl bg-[#090D18] border border-[#26364B] p-3 outline-none" />
+                  <input
+                    required
+                    name="organization"
+                    placeholder="Organization name"
+                    value={form.organization}
+                    onChange={update}
+                    className="w-full rounded-xl bg-[#090D18] border border-[#26364B] p-3 outline-none"
+                  />
+                  <input
+                    required
+                    name="registration"
+                    placeholder="NGO registration number"
+                    value={form.registration}
+                    onChange={update}
+                    className="w-full rounded-xl bg-[#090D18] border border-[#26364B] p-3 outline-none"
+                  />
                 </>}
               </>
             )}
 
-            <input required type="email" name="email" placeholder="Email address"
-              value={form.email} onChange={update}
-              className="w-full rounded-xl bg-[#090D18] border border-[#26364B] p-3 outline-none" />
+            <input
+              required
+              type="email"
+              name="email"
+              placeholder="Email address"
+              value={form.email}
+              onChange={update}
+              className="w-full rounded-xl bg-[#090D18] border border-[#26364B] p-3 outline-none"
+            />
 
-            <input required type="password" name="password" minLength={6}
-              placeholder="Password" value={form.password} onChange={update}
-              className="w-full rounded-xl bg-[#090D18] border border-[#26364B] p-3 outline-none" />
+            <input
+              required
+              type="password"
+              name="password"
+              minLength={6}
+              placeholder="Password"
+              value={form.password}
+              onChange={update}
+              className="w-full rounded-xl bg-[#090D18] border border-[#26364B] p-3 outline-none"
+            />
 
             {error && <p className="text-red-400 text-sm">{error}</p>}
             {success && <p className="text-[#16D6C2] text-sm">{success}</p>}
 
-            <button disabled={loading} className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#16D6C2] text-[#090D18] font-bold p-3 disabled:opacity-50">
+            <button
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#16D6C2] text-[#090D18] font-bold p-3 disabled:opacity-50"
+            >
               {loading ? 'Please wait...' : mode === 'login' ? 'Login' : 'Create Account'}
               <ArrowRight size={18} />
             </button>
           </form>
         </div>
 
-        <button onClick={() => navigate(isNgo ? '/login' : '/ngo/login')}
-          className="w-full mt-5 text-sm text-slate-400 hover:text-[#16D6C2]">
+        <button
+          onClick={() => navigate(isNgo ? '/login' : '/ngo/login')}
+          className="w-full mt-5 text-sm text-slate-400 hover:text-[#16D6C2]"
+        >
           {isNgo ? 'Are you a regular user? Login here' : 'Represent an NGO? Access NGO Portal'}
         </button>
       </div>

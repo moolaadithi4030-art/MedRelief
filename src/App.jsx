@@ -84,18 +84,22 @@ function App() {
           </div>
 
           <div className="hidden items-center gap-4 sm:flex">
-            <button className="text-sm font-medium text-slate-300 transition hover:text-white">
-              Sign in
-            </button>
             <a
-              href="#get-started"
+              href="/login"
+              className="text-sm font-medium text-slate-300 transition hover:text-white"
+            >
+              Sign in
+            </a>
+
+            <a
+              href="/login"
               className="rounded-xl bg-[#16D6C2] px-5 py-3 text-sm font-bold text-[#07131A] transition hover:bg-[#5DEBDD] hover:shadow-lg hover:shadow-teal-500/20"
             >
               Get started <ArrowUpRight size={15} className="ml-1 inline" />
             </a>
           </div>
 
-          <a href="#get-started" className="rounded-xl border border-white/10 p-2 sm:hidden">
+          <a href="/login" className="rounded-xl border border-white/10 p-2 sm:hidden">
             <Menu size={22} />
           </a>
         </div>
@@ -132,7 +136,7 @@ function App() {
 
               <div className="mt-10 flex flex-wrap gap-4">
                 <a
-                  href="#get-started"
+                  href="/login"
                   className="group rounded-xl bg-[#16D6C2] px-7 py-4 font-bold text-[#07131A] shadow-xl shadow-teal-500/10 transition hover:-translate-y-1 hover:bg-[#5DEBDD]"
                 >
                   Donate equipment
@@ -297,7 +301,7 @@ function App() {
                   equipment, verify its condition and coordinate its journey
                   to the people who need it.
                 </p>
-                <a href="#get-started" className="mt-8 inline-flex items-center rounded-xl bg-[#16D6C2] px-6 py-4 font-bold text-[#07131A] transition hover:bg-[#5DEBDD]">
+                <a href="/login" className="mt-8 inline-flex items-center rounded-xl bg-[#16D6C2] px-6 py-4 font-bold text-[#07131A] transition hover:bg-[#5DEBDD]">
                   Join as an NGO <ArrowUpRight className="ml-2" size={18}/>
                 </a>
               </div>
@@ -341,12 +345,19 @@ function App() {
               Let's make healthcare more accessible, together.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
-              <button className="rounded-xl bg-[#16D6C2] px-7 py-4 font-bold text-[#07131A] transition hover:bg-[#5DEBDD]">
+              <a
+                href="/login"
+                className="rounded-xl bg-[#16D6C2] px-7 py-4 font-bold text-[#07131A] transition hover:bg-[#5DEBDD]"
+              >
                 I want to donate <ArrowUpRight className="ml-2 inline" size={17}/>
-              </button>
-              <button className="rounded-xl border border-white/10 bg-white/[0.04] px-7 py-4 font-semibold transition hover:border-[#16D6C2]/40">
+              </a>
+
+              <a
+                href="/login"
+                className="rounded-xl border border-white/10 bg-white/[0.04] px-7 py-4 font-semibold transition hover:border-[#16D6C2]/40"
+              >
                 I need equipment <ArrowRight className="ml-2 inline" size={17}/>
-              </button>
+              </a>
             </div>
           </div>
         </section>
